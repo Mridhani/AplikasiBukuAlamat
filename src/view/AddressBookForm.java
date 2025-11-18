@@ -24,8 +24,11 @@ import javax.swing.JFileChooser;
  */
 public class AddressBookForm extends javax.swing.JFrame {
     
+    // ContactManager = pengelola data kontak
     ContactManager manager = new ContactManager();
-    DefaultListModel listModel = new DefaultListModel();
+    
+    // ListModel untuk mengisi JList
+    DefaultListModel listModel = new DefaultListModel(); 
 
     /**
      * Creates new form AddressBookForm
@@ -33,7 +36,7 @@ public class AddressBookForm extends javax.swing.JFrame {
     public AddressBookForm() {
         initComponents();
         setLocationRelativeTo(null);
-        lstContacts.setModel(listModel);
+        lstContacts.setModel(listModel); // agar JList memakai listModel
     }
 
     /**
@@ -271,30 +274,32 @@ public class AddressBookForm extends javax.swing.JFrame {
         // TODO add your handling code here:
         if (!validateForm()) return;
 
+        // Membuat kontak dari form input
         Contact c = new Contact(
             txtName.getText(),
             txtPhone.getText(),
             txtAddress.getText()
         );
 
-        manager.addContact(c);
-        refreshList();
+        manager.addContact(c); // simpan ke list
+        refreshList();         // tampilkan ulang
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
         // TODO add your handling code here:
         int index = lstContacts.getSelectedIndex();
-        if (index == -1) return;
+        if (index == -1) return; // tidak pilih kontak
 
         if (!validateForm()) return;
-
+        
+        // Membuat kontak baru untuk menggantikan kontak lama
         Contact c = new Contact(
             txtName.getText(),
             txtPhone.getText(),
             txtAddress.getText()
         );
 
-        manager.updateContact(index, c);
+        manager.updateContact(index, c); // update data
         refreshList();
     }//GEN-LAST:event_btnUpdateActionPerformed
 
@@ -358,7 +363,7 @@ public class AddressBookForm extends javax.swing.JFrame {
     private void refreshList() {
         listModel.clear();
         for (Contact c : manager.getAllContacts()) {
-            listModel.addElement(c);
+            listModel.addElement(c); // otomatis memanggil toString()
         }
     }
     
